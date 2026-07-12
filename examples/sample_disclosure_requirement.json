@@ -1,0 +1,37 @@
+{
+  "requirement_id": "SEBI_ICDR_11_1_2024",
+  "regulatory_source": "SEBI_ICDR",
+  "regulation": "Regulation 11(1)",
+  "clause": "Post-Issue Capital Cap",
+  "effective_from": "2024-01-01",
+  "effective_to": null,
+  "exchange": "NSE",
+  "issuer_category": "SME",
+  "section_name": "Capital Structure",
+  "requirement_type": "eligibility",
+  "mandatory": true,
+  "conditional_logic": null,
+  "required_facts": [
+    "authorized_capital_current",
+    "issued_capital_current",
+    "face_value_per_share"
+  ],
+  "required_documents": [
+    "capital_table",
+    "memorandum_of_association",
+    "directors_certificate"
+  ],
+  "professional_signoff_required": true,
+  "signoff_by": [
+    "company_secretary",
+    "merchant_banker"
+  ],
+  "validation_rules": [
+    {
+      "fact": "post_issue_face_value_capital",
+      "rule": "must_be_lte",
+      "constraint": "2500000000"
+    }
+  ],
+  "status": "active"
+}

@@ -1,0 +1,18 @@
+{
+  "field": "revenue_from_operations",
+  "period": "FY2024-25",
+  "observations": [
+    {
+      "value": "421000000",
+      "unit": "INR",
+      "source_document": "Audited Financial Statements",
+      "page": 34
+    },
+    {
+      "value": "418000000",
+      "unit": "INR",
+      "source_document": "Business Overview Section",
+      "page": 12
+    }
+  ]
+}

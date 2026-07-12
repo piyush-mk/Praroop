@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Evidence Reference",
+  "description": "Reference to a piece of evidence supporting a fact or claim",
+  "type": "object",
+  "required": [
+    "document_id",
+    "document_name",
+    "page",
+    "quoted_value"
+  ],
+  "properties": {
+    "document_id": {
+      "type": "string",
+      "description": "Unique identifier of the document (UUID)",
+      "format": "uuid"
+    },
+    "document_name": {
+      "type": "string",
+      "description": "Name of the document"
+    },
+    "page": {
+      "type": "integer",
+      "description": "Page number where evidence appears (1-indexed)"
+    },
+    "section": {
+      "type": ["string", "null"],
+      "description": "Section or heading in the document"
+    },
+    "bounding_box": {
+      "type": ["object", "null"],
+      "description": "Precise location in document",
+      "properties": {
+        "x": {"type": "number", "description": "X coordinate"},
+        "y": {"type": "number", "description": "Y coordinate"},
+        "width": {"type": "number", "description": "Width in pixels"},
+        "height": {"type": "number", "description": "Height in pixels"}
+      }
+    },
+    "quoted_value": {
+      "type": "string",
+      "description": "Exact text/value quoted from the document"
+    },
+    "extraction_confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence that extraction is accurate"
+    },
+    "content_hash": {
+      "type": "string",
+      "description": "SHA256 hash of the document content"
+    }
+  }
+}

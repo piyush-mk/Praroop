@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Reconciliation Result",
+  "description": "Result of reconciling the same fact across multiple source documents",
+  "type": "object",
+  "required": [
+    "field_name",
+    "status",
+    "severity",
+    "observations",
+    "message",
+    "recommended_action",
+    "requires_professional_review",
+    "created_at"
+  ],
+  "properties": {
+    "field_name": {
+      "type": "string",
+      "description": "Name of the field being reconciled"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "match",
+        "conflict",
+        "missing",
+        "needs_review"
+      ],
+      "description": "Reconciliation status"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "info",
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "description": "Severity level of any conflict"
+    },
+    "period": {
+      "type": ["string", "null"],
+      "description": "Reporting period for this fact (e.g., 'FY2025')"
+    },
+    "observations": {
+      "type": "array",
+      "description": "All values found across source documents",
+      "items": {
+        "type": "object",
+        "required": [
+          "value",
+          "source_document",
+          "page"
+        ],
+        "properties": {
+          "value": {
+            "description": "The observed value"
+          },
+          "unit": {
+            "type": ["string", "null"],
+            "description": "Unit of the value"
+          },
+          "source_document": {
+            "type": "string",
+            "description": "Name of the source document"
+          },
+          "page": {
+            "type": ["integer", "null"],
+            "description": "Page number in source"
+          }
+        }
+      }
+    },
+    "difference": {
+      "type": ["string", "null"],
+      "description": "Absolute difference between values (for numeric conflicts)"
+    },
+    "variance_percentage": {
+      "type": ["number", "null"],
+      "description": "Percentage variance between values"
+    },
+    "message": {
+      "type": "string",
+      "description": "Human-readable explanation of the reconciliation result"
+    },
+    "recommended_action": {
+      "type": "string",
+      "description": "Suggested next step to resolve the reconciliation"
+    },
+    "requires_professional_review": {
+      "type": "boolean",
+      "description": "Whether this finding needs professional (CA/lawyer) review"
+    },
+    "rule_id": {
+      "type": ["string", "null"],
+      "description": "ID of regulatory rule if this triggered a rule check"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this reconciliation was performed"
+    }
+  }
+}

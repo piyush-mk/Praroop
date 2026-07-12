@@ -1,0 +1,134 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Disclosure Requirement",
+  "description": "A regulatory disclosure requirement from SEBI, NSE, or BSE",
+  "type": "object",
+  "required": [
+    "requirement_id",
+    "regulatory_source",
+    "section_name",
+    "requirement_type",
+    "mandatory"
+  ],
+  "properties": {
+    "requirement_id": {
+      "type": "string",
+      "description": "Unique requirement identifier"
+    },
+    "regulatory_source": {
+      "type": "string",
+      "enum": [
+        "SEBI_ICDR",
+        "NSE_EMERGE",
+        "BSE_SME",
+        "SEBI_CIRCULAR",
+        "EXCHANGE_RULE"
+      ],
+      "description": "Regulatory authority and instrument"
+    },
+    "regulation": {
+      "type": ["string", "null"],
+      "description": "Specific regulation or rule number"
+    },
+    "clause": {
+      "type": ["string", "null"],
+      "description": "Specific clause or section reference"
+    },
+    "effective_from": {
+      "type": "string",
+      "format": "date",
+      "description": "Date when requirement became effective (ISO 8601)"
+    },
+    "effective_to": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Date when requirement ended (null means ongoing)"
+    },
+    "exchange": {
+      "type": ["string", "null"],
+      "enum": [
+        "NSE",
+        "BSE",
+        "BOTH",
+        null
+      ],
+      "description": "Applicable exchange"
+    },
+    "issuer_category": {
+      "type": ["string", "null"],
+      "enum": [
+        "SME",
+        "MAINBOARD",
+        "LISTED",
+        null
+      ],
+      "description": "Category of issuer this applies to"
+    },
+    "section_name": {
+      "type": "string",
+      "description": "Offer document section this applies to (e.g., 'Board of Directors')"
+    },
+    "requirement_type": {
+      "type": "string",
+      "enum": [
+        "disclosure",
+        "eligibility",
+        "constraint",
+        "validation"
+      ],
+      "description": "Type of requirement"
+    },
+    "mandatory": {
+      "type": "boolean",
+      "description": "Whether this requirement is mandatory or optional"
+    },
+    "conditional_logic": {
+      "type": ["object", "null"],
+      "description": "Conditions under which this requirement applies",
+      "properties": {
+        "condition": {"type": "string"},
+        "applies_when": {"type": "string"}
+      }
+    },
+    "required_facts": {
+      "type": "array",
+      "description": "List of fact field names required to satisfy this",
+      "items": {"type": "string"}
+    },
+    "required_documents": {
+      "type": "array",
+      "description": "Types of documents required as evidence",
+      "items": {"type": "string"}
+    },
+    "professional_signoff_required": {
+      "type": "boolean",
+      "description": "Whether professional (CA/lawyer) must sign off"
+    },
+    "signoff_by": {
+      "type": ["array", "null"],
+      "description": "Roles that must sign off (e.g., 'company_secretary', 'lawyer')",
+      "items": {"type": "string"}
+    },
+    "validation_rules": {
+      "type": "array",
+      "description": "Rules for validating facts related to this requirement",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact": {"type": "string"},
+          "rule": {"type": "string"},
+          "constraint": {"type": "string"}
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived",
+        "proposed"
+      ],
+      "description": "Current status of this requirement"
+    }
+  }
+}

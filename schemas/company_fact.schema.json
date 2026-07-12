@@ -1,0 +1,161 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Company Fact",
+  "description": "A single fact extracted from a source document with complete provenance",
+  "type": "object",
+  "required": [
+    "fact_id",
+    "issuer_id",
+    "field_name",
+    "category",
+    "value",
+    "data_type",
+    "source_document",
+    "source_document_id",
+    "extraction_method",
+    "confidence",
+    "review_status",
+    "created_at"
+  ],
+  "properties": {
+    "fact_id": {
+      "type": "string",
+      "description": "Unique identifier (UUID)",
+      "format": "uuid"
+    },
+    "issuer_id": {
+      "type": "string",
+      "description": "Associated issuer/company identifier",
+      "format": "uuid"
+    },
+    "field_name": {
+      "type": "string",
+      "description": "Name of the fact field (e.g., 'revenue_from_operations')"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "financial",
+        "legal",
+        "corporate",
+        "ownership",
+        "operational",
+        "regulatory"
+      ],
+      "description": "Category of the fact"
+    },
+    "value": {
+      "description": "The extracted value (can be string, number, boolean, date, or complex object)",
+      "oneOf": [
+        {"type": "string"},
+        {"type": "number"},
+        {"type": "integer"},
+        {"type": "boolean"},
+        {"type": "null"},
+        {"type": "array"},
+        {"type": "object"}
+      ]
+    },
+    "data_type": {
+      "type": "string",
+      "enum": [
+        "string",
+        "integer",
+        "decimal",
+        "date",
+        "percentage",
+        "currency",
+        "entity",
+        "text",
+        "boolean"
+      ],
+      "description": "Data type of the value"
+    },
+    "unit": {
+      "type": ["string", "null"],
+      "description": "Unit of measurement (e.g., 'INR', 'percentage')"
+    },
+    "currency": {
+      "type": ["string", "null"],
+      "description": "Currency code (e.g., 'INR', 'USD')"
+    },
+    "period_start": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Start date of the period this fact applies to (ISO 8601)"
+    },
+    "period_end": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "End date of the period this fact applies to (ISO 8601)"
+    },
+    "as_of_date": {
+      "type": ["string", "null"],
+      "format": "date",
+      "description": "Point-in-time date if applicable (e.g., balance sheet date)"
+    },
+    "source_document": {
+      "type": "string",
+      "description": "Name of the source document"
+    },
+    "source_document_id": {
+      "type": "string",
+      "description": "Unique identifier of source document (UUID)",
+      "format": "uuid"
+    },
+    "page": {
+      "type": ["integer", "null"],
+      "description": "Page number in the source document (1-indexed)"
+    },
+    "bounding_box": {
+      "type": ["object", "null"],
+      "description": "Location of fact in document (for OCR results)",
+      "properties": {
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "width": {"type": "number"},
+        "height": {"type": "number"}
+      }
+    },
+    "extraction_method": {
+      "type": "string",
+      "enum": [
+        "native_text",
+        "ocr",
+        "table",
+        "manual",
+        "llm"
+      ],
+      "description": "Method used to extract this fact"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence score from 0.0 to 1.0"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "unreviewed",
+        "accepted",
+        "rejected",
+        "needs_review"
+      ],
+      "description": "Review status by authorised professional"
+    },
+    "reviewer": {
+      "type": ["string", "null"],
+      "description": "Email or ID of reviewer"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this fact was extracted (ISO 8601)"
+    },
+    "version": {
+      "type": "integer",
+      "description": "Version number of this fact record"
+    }
+  }
+}

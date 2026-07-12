@@ -1,0 +1,43 @@
+flowchart TD
+    A["Secure Document Intake<br/>(Virus scan, Encryption, Versioning)"] --> B["Parsing Layer"]
+
+    B --> C1["Native PDF<br/>(PyMuPDF)"]
+    B --> C2["Table Extract<br/>(Docling)"]
+    B --> C3["OCR Scan<br/>(PaddleOCR)"]
+
+    C1 --> D["Structured Fact Extraction<br/>(Schema-constrained LLM)"]
+    C2 --> D
+    C3 --> D
+
+    D --> E["Canonical Fact Store<br/>(PostgreSQL)"]
+
+    E --> F["Evidence Reference<br/>(Page, Box, Confidence)"]
+
+    E --> G["Deterministic Validation Layer"]
+
+    G --> G1["Reconciliation<br/>(Fact Comparison)"]
+    G --> G2["Rule Engine<br/>(SEBI/NSE Rules)"]
+    G --> G3["Entity Resolution<br/>(Duplicate Detection)"]
+
+    G1 --> H["Issues Queue"]
+    G2 --> H
+    G3 --> H
+
+    H --> I["Gap & Inconsistency Queue"]
+
+    I --> J["Professional Review<br/>(RBAC Approval)"]
+
+    E --> K["Drafting Engine<br/>(Jinja2/docxtpl)"]
+
+    K --> J
+
+    J --> L["Export & Delivery<br/>(DOCX, JSON, Evidence Matrix)"]
+
+    style A fill:#e1f5ff
+    style B fill:#fff3e0
+    style D fill:#f3e5f5
+    style E fill:#e8f5e9
+    style G fill:#fff9c4
+    style H fill:#ffebee
+    style J fill:#f1f8e9
+    style L fill:#e0f2f1
